@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="panel">
+        <h1>MIKEY<span>SMS</span></h1>
+        <h2>Administrator Login</h2>
+        <p>Sign in to manage student records.</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter administrator email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="add-button">
+                Log In
+            </button>
+        </form>
+
+        <p id="loginMessage"></p>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appContent" hidden>
+
+        <div class="sidebar">
+            <h2>MIKEY<span>SMS</span></h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#students">Students</a>
+                <a href="#add-student">Add Student</a>
+            </nav>
+
+            <p class="sidebar-footer">Student Management System</p>
+        </div>
+
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your Student Management System.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>Administrator</span>
+                    <div class="avatar">M</div>
+                    <button type="button" id="logoutButton">
+                        Log Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Male Students</p>
+                    <h2 id="maleStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Female Students</p>
+                    <h2 id="femaleStudents">0</h2>
+                </div>
+            </section>
+
+            <!-- ADD STUDENT -->
+            <section class="panel" id="add-student">
+                <h2>Add New Student</h2>
+
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId"
+                            placeholder="Enter student ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName"
+                            placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentCourse">Course</label>
+                        <input type="text" id="studentCourse"
+                            placeholder="e.g. BSIS" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentYear">Year Level</label>
+                        <select id="studentYear" required>
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentGender">Gender</label>
+                        <select id="studentGender" required>
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        Add Student
+                    </button>
+                </form>
+            </section>
+
+            <!-- STUDENT RECORDS -->
+            <section class="panel" id="students">
+                <div class="table-header">
+                    <h2>Student Records</h2>
+
+                    <input type="text" id="searchInput"
+                        placeholder="Search students...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Gender</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
