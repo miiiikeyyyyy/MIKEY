@@ -4,109 +4,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
+    <meta name="theme-color" content="#090d18">
+
+    <title>Student Information System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- LOGIN SCREEN -->
-    <div id="loginScreen" class="panel">
-        <h1>MIKEY<span>SMS</span></h1>
-        <h2>Administrator Login</h2>
-        <p>Sign in to manage student records.</p>
+    <div id="loginScreen" class="login-wrapper">
+        <div class="login-card">
 
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="loginEmail">Email</label>
-                <input type="email" id="loginEmail"
-                    placeholder="Enter administrator email" required>
+            <div class="brand-logo">SIS</div>
+
+            <p class="brand-subtitle">STUDENT INFORMATION SYSTEM</p>
+
+            <div class="login-heading">
+                <h1>Welcome back</h1>
+                <p>Sign in to access your administrator dashboard.</p>
             </div>
 
-            <div class="form-group">
-                <label for="loginPassword">Password</label>
-                <input type="password" id="loginPassword"
-                    placeholder="Enter password" required>
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="add-button login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <div class="login-footer">
+                Student Information System
             </div>
 
-            <button type="submit" class="add-button">
-                Log In
-            </button>
-        </form>
-
-        <p id="loginMessage"></p>
+        </div>
     </div>
+
 
     <!-- MAIN APPLICATION -->
     <div id="appContent" hidden>
 
-        <div class="sidebar">
-            <h2>MIKEY<span>SMS</span></h2>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">S</div>
+
+                <div>
+                    <h2>Student <span>Information</span></h2>
+                    <p>MANAGEMENT PORTAL</p>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
 
             <nav>
-                <a href="#" class="active">Dashboard</a>
-                <a href="#students">Students</a>
-                <a href="#add-student">Add Student</a>
+                <a href="#" class="active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#students">
+                    <span class="nav-icon">♙</span>
+                    Student Records
+                </a>
+
+                <a href="#add-student">
+                    <span class="nav-icon">＋</span>
+                    Add Student
+                </a>
             </nav>
 
-            <p class="sidebar-footer">Student Management System</p>
-        </div>
+            <div class="sidebar-bottom">
+                <div class="sidebar-status"></div>
+                <div>
+                    <strong>System Status</strong>
+                    <p>Administrator Portal</p>
+                </div>
+            </div>
 
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <header>
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
                 <div>
+                    <p class="breadcrumb">MAIN MENU / OVERVIEW</p>
                     <h1>Dashboard</h1>
-                    <p>Welcome to your Student Management System.</p>
+                    <p class="header-description">
+                        Welcome to your Student Information System.
+                    </p>
                 </div>
 
                 <div class="admin-profile">
-                    <span>Administrator</span>
-                    <div class="avatar">M</div>
+
+                    <div class="admin-info">
+                        <span class="admin-name">Administrator</span>
+                        <span class="admin-role">System Administrator</span>
+                    </div>
+
+                    <div class="avatar">A</div>
+
                     <button type="button" id="logoutButton">
                         Log Out
                     </button>
+
                 </div>
+
             </header>
 
-            <!-- DASHBOARD STATISTICS -->
-            <section class="stats">
-                <div class="stat-card">
-                    <p>Total Students</p>
-                    <h2 id="totalStudents">0</h2>
+
+            <!-- STATISTICS -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">OVERVIEW</p>
+                        <h2>Student Statistics</h2>
+                        <p>Quick overview of registered students.</p>
+                    </div>
                 </div>
 
-                <div class="stat-card">
-                    <p>Male Students</p>
-                    <h2 id="maleStudents">0</h2>
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Students</span>
+                            <div class="stat-icon blue-icon">♙</div>
+                        </div>
+
+                        <h2 id="totalStudents">0</h2>
+                        <p class="stat-caption">Registered students</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Male Students</span>
+                            <div class="stat-icon purple-icon">♂</div>
+                        </div>
+
+                        <h2 id="maleStudents">0</h2>
+                        <p class="stat-caption">Male student records</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Female Students</span>
+                            <div class="stat-icon pink-icon">♀</div>
+                        </div>
+
+                        <h2 id="femaleStudents">0</h2>
+                        <p class="stat-caption">Female student records</p>
+                    </div>
+
                 </div>
 
-                <div class="stat-card">
-                    <p>Female Students</p>
-                    <h2 id="femaleStudents">0</h2>
-                </div>
             </section>
+
 
             <!-- ADD STUDENT -->
             <section class="panel" id="add-student">
-                <h2>Add New Student</h2>
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-eyebrow">STUDENT MANAGEMENT</p>
+                        <h2>Add New Student</h2>
+                        <p>Enter the student's information below.</p>
+                    </div>
+                    <div class="panel-icon">＋</div>
+                </div>
 
                 <form id="studentForm">
+
                     <div class="form-group">
                         <label for="studentId">Student ID</label>
-                        <input type="text" id="studentId"
-                            placeholder="Enter student ID" required>
+                        <input
+                            type="text"
+                            id="studentId"
+                            placeholder="Enter student ID"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
                         <label for="studentName">Full Name</label>
-                        <input type="text" id="studentName"
-                            placeholder="Enter full name" required>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter full name"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
                         <label for="studentCourse">Course</label>
-                        <input type="text" id="studentCourse"
-                            placeholder="e.g. BSIS" required>
+                        <input
+                            type="text"
+                            id="studentCourse"
+                            placeholder="e.g. BSIS"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
@@ -130,22 +255,37 @@
                     </div>
 
                     <button type="submit" class="add-button">
-                        Add Student
+                        + Add Student
                     </button>
+
                 </form>
+
             </section>
+
 
             <!-- STUDENT RECORDS -->
             <section class="panel" id="students">
-                <div class="table-header">
-                    <h2>Student Records</h2>
 
-                    <input type="text" id="searchInput"
-                        placeholder="Search students...">
+                <div class="table-header">
+
+                    <div>
+                        <p class="section-eyebrow">DATABASE</p>
+                        <h2>Student Records</h2>
+                        <p>View and manage registered student information.</p>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="⌕ Search students..."
+                    >
+
                 </div>
 
                 <div class="table-container">
+
                     <table>
+
                         <thead>
                             <tr>
                                 <th>Student ID</th>
@@ -158,12 +298,24 @@
                         </thead>
 
                         <tbody id="studentTable"></tbody>
+
                     </table>
+
                 </div>
+
             </section>
 
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <span>Student Information System</span>
+                <span>Administrator Dashboard</span>
+            </footer>
+
         </main>
+
     </div>
+
 
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
